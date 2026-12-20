@@ -5,6 +5,7 @@
 #include <map>
 #include <unordered_map>
 #include <vector>
+#include <unordered_set>
 
 namespace ly
 {
@@ -25,6 +26,11 @@ namespace ly
     
     template<typename keyType, typename valType, typename hasher = std::hash<keyType>>
     using dictionary = std::unordered_map<keyType, valType, hasher>;
+    
+    template<typename T>
+    using Set = std::unordered_set<T>;
+    
+    using uint8 = unsigned char;
 // a macro
     
 #define LOG(M, ...) printf(M "\n", ##__VA_ARGS__)

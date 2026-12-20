@@ -3,6 +3,8 @@
 #include "framework/Core.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 
+#include "application.h"
+
 namespace ly
 {
     class Actor;
@@ -20,8 +22,12 @@ namespace ly
         // destructor
         virtual ~World();
         
-        template<typename ActorType>
-        weak<ActorType> SpawnActor();
+        template<typename ActorType, typename... Args>
+        weak<ActorType> SpawnActor(Args... args);
+        
+        sf::Vector2u GetWindowSize() const;
+        
+        void CleanCycle();
 
     private:
         void BeginPlay();
@@ -34,10 +40,10 @@ namespace ly
         list<shared<Actor>> mPendingActors;
     };
 
-    template <typename ActorType>
-    weak<ActorType> World::SpawnActor()
+    template<typename ActorType, typename... Args>
+    weak<ActorType> World::SpawnActor(Args... args)
     {
-        shared<ActorType> newActor{ new ActorType{this}};
+        shared<ActorType> newActor{ new ActorType(this, args...)};
         mPendingActors.push_back(newActor);
         return newActor;
     }

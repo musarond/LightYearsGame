@@ -1,6 +1,7 @@
 ﻿#include "framework/World.h"
 #include "framework/Core.h"
 #include "framework/Actor.h"
+#include "framework/Application.h"
 
 namespace ly
 {
@@ -34,15 +35,8 @@ namespace ly
         
        for (auto iter = mActors.begin(); iter != mActors.end();)
        {
-           if (iter->get()->IsPendingDestroy())
-           {
-               iter = mActors.erase(iter);
-           }
-           else
-           {
-               iter->get()->TickInternal(deltaTime);
-               ++iter;
-           }
+           iter->get()->TickInternal(deltaTime);
+           ++iter;
        }
         
         
@@ -62,6 +56,26 @@ namespace ly
     {
     }
 
+    sf::Vector2u World::GetWindowSize() const
+    {
+        return mOwningApp->GetWindowSize();
+    }
+
+    void World::CleanCycle()
+    {
+        for (auto iter = mActors.begin(); iter != mActors.end();)
+        {
+            if (iter->get()->IsPendingDestroy())
+            {
+                iter = mActors.erase(iter);
+            }
+            else
+            {
+                ++iter;
+            }
+        }
+    }
+
     void World::BeginPlay()
     {
         LOG("BeginPlay");
@@ -69,6 +83,6 @@ namespace ly
 
     void World::Tick(float deltaTime)
     {
-        LOG("Tick at frame rate %f", 1.f/deltaTime);
+        //LOG("Tick at frame rate %f", 1.f/deltaTime);
     }
 }
